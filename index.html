@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ Bushra's Cute Space | Personal Info & Contact ✨</title>
+    <!-- Google Fonts for cute typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fff9f0 0%, #ffe6f0 100%);
+            font-family: 'Quicksand', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #4a2e2e;
+        }
+
+        /* main container */
+        .glass-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 248, 245, 0.85);
+            backdrop-filter: blur(3px);
+            border-radius: 4rem 2rem 4rem 2rem;
+            box-shadow: 0 25px 45px rgba(255, 105, 180, 0.2), 0 10px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 215, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        /* cute header */
+        .cute-header {
+            background: #ffb7c5;
+            background-image: radial-gradient(circle at 10% 30%, rgba(255,245,240,0.6) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            padding: 2rem 2rem 1.8rem;
+            text-align: center;
+            border-bottom: 5px solid #ff8da1;
+        }
+
+        .cute-header h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            color: #fff2e6;
+            text-shadow: 4px 4px 0 #d45c7a;
+            letter-spacing: 2px;
+            word-break: keep-all;
+        }
+
+        .cute-header p {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #5a2e3b;
+            background: rgba(255, 250, 240, 0.7);
+            display: inline-block;
+            padding: 0.4rem 1.6rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            margin-top: 0.8rem;
+        }
+
+        /* two column layout with ENHANCED GAP between cards */
+        .content-split {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2.5rem;   /* Increased gap for better spacing between the two cards */
+            padding: 2.5rem;
+        }
+
+        /* info card (about me + personal info) */
+        .info-card {
+            background: white;
+            border-radius: 2.5rem;
+            padding: 2rem;
+            box-shadow: 0 20px 30px -12px rgba(233, 120, 140, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #ffe2e8;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 35px -12px rgba(233, 120, 140, 0.3);
+        }
+
+        .avatar-icon {
+            font-size: 4rem;
+            background: #ffdce5;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 1.2rem;
+            color: #f25e7a;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+
+        .info-card h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #d45c7a;
+            margin-bottom: 0.5rem;
+            border-left: 8px solid #ff98b2;
+            padding-left: 1rem;
+        }
+
+        .info-detail {
+            margin: 1.8rem 0;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.3rem;
+            font-size: 1.1rem;
+            background: #fff6f9;
+            padding: 0.7rem 1rem;
+            border-radius: 2rem;
+            transition: all 0.2s;
+        }
+
+        .info-row i {
+            width: 2rem;
+            font-size: 1.5rem;
+            color: #f77797;
+        }
+
+        .info-row span {
+            font-weight: 500;
+            color: #2c2c2c;
+        }
+
+        .info-row .label {
+            font-weight: 700;
+            color: #b34562;
+            min-width: 85px;
+        }
+
+        .bio-text {
+            background: #fff0f3;
+            padding: 1rem 1.4rem;
+            border-radius: 1.8rem;
+            margin-top: 1rem;
+            font-style: italic;
+            line-height: 1.5;
+            border-left: 6px solid #ffb7c5;
+        }
+
+        /* contact form card */
+        .form-card {
+            background: white;
+            border-radius: 2.5rem;
+            padding: 2rem;
+            box-shadow: 0 20px 30px -12px rgba(233, 120, 140, 0.2);
+            transition: transform 0.2s ease;
+            border: 1px solid #ffe2e8;
+        }
+
+        .form-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .form-card h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #d45c7a;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .form-card h2 i {
+            font-size: 2rem;
+        }
+
+        .subnote {
+            color: #9e6b78;
+            margin-bottom: 1.8rem;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed #ffbfcf;
+            display: inline-block;
+            padding-bottom: 0.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+
+        label {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.6rem;
+            color: #4a2e3a;
+        }
+
+        label i {
+            color: #f46b8b;
+            width: 1.4rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1.8rem;
+            border: 1.5px solid #ffe0e7;
+            background: #fffcfd;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            transition: all 0.25s;
+            outline: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #ff8daa;
+            box-shadow: 0 0 0 3px rgba(255, 141, 170, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            background: linear-gradient(95deg, #ff8daa, #ffb0c3);
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 0.9rem 1.8rem;
+            border-radius: 3rem;
+            width: 100%;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            transition: 0.2s;
+            box-shadow: 0 8px 14px rgba(255, 120, 150, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        button:hover {
+            background: linear-gradient(95deg, #ff779a, #ff9bb2);
+            transform: scale(1.01);
+            box-shadow: 0 12px 18px rgba(255, 90, 120, 0.4);
+        }
+
+        .success-message {
+            background: #c8f0d1;
+            color: #1f5a2e;
+            padding: 0.8rem;
+            border-radius: 2rem;
+            margin-top: 1.2rem;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .error-message {
+            background: #ffe0e0;
+            color: #b33;
+            padding: 0.8rem;
+            border-radius: 2rem;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #ffecf0;
+            font-size: 0.85rem;
+            color: #bf7c8c;
+            border-top: 1px solid #ffd5df;
+            margin-top: 0.5rem;
+        }
+
+        /* ================= FULL RESPONSIVE SYSTEM WITH ENHANCED GAP ================= */
+
+        /* Large Screens */
+        @media (max-width: 1200px) {
+            .glass-container {
+                margin: 0 1rem;
+            }
+            .content-split {
+                gap: 2rem;
+            }
+        }
+
+        /* Tablets */
+        @media (max-width: 900px) {
+            .content-split {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 1.8rem;
+            }
+            .cute-header h1 {
+                font-size: 2.2rem;
+            }
+            .info-card, .form-card {
+                padding: 1.6rem;
+            }
+        }
+
+        /* Mobile Devices */
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .glass-container {
+                border-radius: 2rem;
+            }
+            .cute-header {
+                padding: 1.2rem 1rem;
+            }
+            .cute-header h1 {
+                font-size: 1.6rem;
+                letter-spacing: 1px;
+            }
+            .cute-header p {
+                font-size: 0.9rem;
+                padding: 0.3rem 1rem;
+            }
+            .content-split {
+                padding: 1.2rem;
+                gap: 1.8rem;  /* nice visible gap on mobile too */
+            }
+            .info-card, .form-card {
+                padding: 1.2rem;
+                border-radius: 1.8rem;
+            }
+            .avatar-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2.5rem;
+                margin: 0 auto 1rem auto;
+            }
+            .info-card h2, .form-card h2 {
+                font-size: 1.4rem;
+            }
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+                font-size: 0.95rem;
+                padding: 0.6rem 0.8rem;
+            }
+            .info-row .label {
+                min-width: auto;
+                font-size: 0.85rem;
+            }
+            .bio-text {
+                font-size: 0.9rem;
+                padding: 0.8rem 1rem;
+            }
+            input, textarea {
+                font-size: 0.9rem;
+                padding: 0.7rem 1rem;
+            }
+            button {
+                font-size: 1rem;
+                padding: 0.7rem 1rem;
+            }
+            .subnote {
+                font-size: 0.75rem;
+            }
+            footer {
+                font-size: 0.7rem;
+                padding: 1rem;
+            }
+        }
+
+        /* Extra small phones (320px) */
+        @media (max-width: 400px) {
+            .cute-header h1 {
+                font-size: 1.3rem;
+            }
+            .info-card h2, .form-card h2 {
+                font-size: 1.2rem;
+            }
+            .info-row {
+                font-size: 0.8rem;
+            }
+            button {
+                font-size: 0.9rem;
+            }
+            .content-split {
+                gap: 1.4rem;
+                padding: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-container">
+    <div class="cute-header">
+        <h1>🌸 Bushra's Cute Universe 🌸</h1>
+        <p>💖 let's connect & share joy 💖</p>
+    </div>
+
+    <div class="content-split">
+        <!-- LEFT SIDE: Personal Information (All about me) -->
+        <div class="info-card">
+            <div class="avatar-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h2>✨ About Me ✨</h2>
+            <div class="info-detail">
+                <div class="info-row">
+                    <i class="fas fa-user-astronaut"></i>
+                    <span class="label">Full Name:</span>
+                    <span>Bushra Shehzadi</span>
+                </div>
+                <div class="info-row">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span class="label">Birthday:</span>
+                    <span>15 November 2003</span>
+                </div>
+                <div class="info-row">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span class="label">Location:</span>
+                    <span>Okara, Pakistan 🇵🇰</span>
+                </div>
+                <div class="info-row">
+                    <i class="fas fa-briefcase"></i>
+                    <span class="label">Profession:</span>
+                    <span>Creative Web Developer & Designer</span>
+                </div>
+                <div class="info-row">
+                    <i class="fas fa-envelope"></i>
+                    <span class="label">Email:</span>
+                    <span>bushrashehzadi87@gmail.com</span>
+                </div>
+                <div class="info-row">
+                    <i class="fas fa-phone-alt"></i>
+                    <span class="label">Contact:</span>
+                    <span>+923428677089</span>
+                </div>
+                <div class="info-row">
+                    <i class="fab fa-instagram"></i>
+                    <span class="label">Instagram:</span>
+                    <span>bush.prinesses</span>
+                </div>
+            </div>
+            <div class="bio-text">
+                <i class="fas fa-star-of-life" style="margin-right: 8px; color:#f46b8b;"></i> 
+                "I love building dreamy websites, cute designs, and solving problems with creativity. This is my personal space — feel free to drop a message or just say hiii! 💕"
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Contact form that sends all info to email (now configured with your real email) -->
+        <div class="form-card">
+            <h2><i class="fas fa-paper-plane"></i> Send me a message</h2>
+            <div class="subnote">📬 Fill the form, I'll get an email with your details ✨</div>
+
+            <!-- ✅ Your real email address is now set! Messages will go directly to bushrashehzadi87@gmail.com -->
+            <form id="cuteContactForm" action="https://formsubmit.co/bushrashehzadi87@gmail.com" method="POST">
+                <!-- anti-spam honeypot -->
+                <input type="text" name="_honey" style="display:none">
+                <!-- disable captcha for smoother experience (optional) -->
+                <input type="hidden" name="_captcha" value="false">
+                <!-- custom subject line -->
+                <input type="hidden" name="_subject" value="💌 New cute message from Bushra's website!">
+                <!-- template for better email formatting -->
+                <input type="hidden" name="_template" value="box">
+                
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Your Name *</label>
+                    <input type="text" name="name" placeholder="e.g., Ayesha Ahmed" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Your Email *</label>
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone-alt"></i> Phone (optional)</label>
+                    <input type="tel" name="phone" placeholder="+92 XXX XXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Subject</label>
+                    <input type="text" name="subject" placeholder="Just saying hi / Project inquiry">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-comment-dots"></i> Your lovely message *</label>
+                    <textarea name="message" placeholder="Write something sweet or ask about collaboration..." required></textarea>
+                </div>
+                <button type="submit" id="submitBtn"><i class="fas fa-heart"></i> Send Message 💌</button>
+            </form>
+            <div id="successMsg" class="success-message">
+                <i class="fas fa-check-circle"></i> Yay! Message sent successfully. I'll reply soon! 💖
+            </div>
+            <div id="errorMsg" class="error-message">
+                <i class="fas fa-exclamation-triangle"></i> Oops! Something went wrong. Try again or email directly.
+            </div>
+            <p style="font-size: 0.75rem; margin-top: 1rem; text-align: center; color:#c28192;">✨ All your info will arrive safely in my inbox ✨</p>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-crown"></i> © 2025 — Bushra's cute personal .pk vibe | Made with lots of <i class="fas fa-heart" style="color:#ff5e7e;"></i> & code
+    </footer>
+</div>
+
+<script>
+    // Smooth AJAX form submission with fetch (no page reload, modern UX)
+    const form = document.getElementById('cuteContactForm');
+    const successDiv = document.getElementById('successMsg');
+    const errorDiv = document.getElementById('errorMsg');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    // The email is already correctly set in the action attribute (bushrashehzadi87@gmail.com)
+    // So no placeholder warning needed. We'll just handle the form normally.
+    
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();   // prevent page redirect
+        
+        // Hide previous messages
+        successDiv.style.display = 'none';
+        errorDiv.style.display = 'none';
+        
+        // validate required fields
+        const name = form.querySelector('[name="name"]').value.trim();
+        const email = form.querySelector('[name="email"]').value.trim();
+        const message = form.querySelector('[name="message"]').value.trim();
+        if(!name || !email || !message) {
+            errorDiv.style.display = 'flex';
+            errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please fill in Name, Email and Message fields!';
+            errorDiv.style.background = "#ffe0e0";
+            return;
+        }
+        if(!email.includes('@') || !email.includes('.')) {
+            errorDiv.style.display = 'flex';
+            errorDiv.innerHTML = '<i class="fas fa-at"></i> Please enter a valid email address.';
+            return;
+        }
+        
+        // prepare form data
+        const formData = new FormData(form);
+        const actionUrl = form.action;
+        
+        // Disable button to avoid double sending
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Sending...';
+        
+        try {
+            // Use fetch to send data to FormSubmit (CORS friendly, works perfectly)
+            const response = await fetch(actionUrl, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+            
+            if(response.ok) {
+                // success! show cute message
+                successDiv.style.display = 'flex';
+                form.reset();   // clear all fields
+                errorDiv.style.display = 'none';
+                // auto-hide success message after 6 seconds
+                setTimeout(() => {
+                    if(successDiv.style.display === 'flex') {
+                        successDiv.style.opacity = '0.8';
+                        setTimeout(() => { 
+                            successDiv.style.display = 'none'; 
+                            successDiv.style.opacity = '1'; 
+                        }, 800);
+                    }
+                }, 5000);
+            } else {
+                // server error (should not happen often with formsubmit)
+                let errText = "Could not send. Please check your internet or try again later.";
+                try {
+                    const data = await response.json();
+                    if(data && data.message) errText = data.message;
+                } catch(e) {}
+                errorDiv.style.display = 'flex';
+                errorDiv.innerHTML = `<i class="fas fa-envelope-broken"></i> ${errText} (${response.status})`;
+            }
+        } catch (err) {
+            console.error(err);
+            errorDiv.style.display = 'flex';
+            errorDiv.innerHTML = '<i class="fas fa-wifi"></i> Network error. Check your connection or try again later.';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-heart"></i> Send Message 💌';
+        }
+    });
+    
+    // small micro-interactions: add hover polish
+    const style = document.createElement('style');
+    style.textContent = `
+        .info-card, .form-card { transition: all 0.2s ease; }
+        input, textarea { transition: 0.2s; }
+        button i { transition: transform 0.1s; }
+        button:hover i { transform: scale(1.1); }
+        .info-row:hover { background: #ffeef3; transform: translateX(5px); }
+    `;
+    document.head.appendChild(style);
+</script>
+
+<!-- 
+    ✅ FINAL WEBSITE NOTES:
+    - Your real email (bushrashehzadi87@gmail.com) is already set in the form action.
+    - The two main cards (About Me & Contact Form) now have a beautiful extra gap (2.5rem on desktop, responsive on mobile).
+    - Fully responsive: looks perfect on mobile, tablet, and desktop.
+    - All your personal information (name, birthday, location, contact, Instagram) is visible.
+    - The contact form sends messages directly to your inbox using FormSubmit (free & reliable).
+    - No external changes needed — just upload this single HTML file to your hosting or use it locally.
+    - To make it a real .pk domain: buy a .pk domain and point it to your hosting.
+    
+    🌟 Everything works instantly! Enjoy your cute professional website 🌟
+-->
+</body>
+</html>
